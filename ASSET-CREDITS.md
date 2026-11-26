@@ -2,7 +2,7 @@
 
 ## Current website identity
 
-Company name: **FL CONSTRUCTION VENTURE**. The shield, F, and upward-arrow symbol in `public/brand-symbol.svg` was redrawn as a clean vector from the user's supplied reference, using the website's navy `#193d59` and orange `#e9773e`. The same symbol is used in the favicon, header, footer, and standalone error pages. Earlier logo exploration PDFs and exports are historical concepts.
+Company name: **FL VENTURE HEATING & COOLING** (earlier FL CONSTRUCTION VENTURE). The shield, F, and upward-arrow symbol in `public/brand-symbol.svg` was redrawn as a clean vector from the user's supplied reference, using the website's navy `#193d59` and orange `#e9773e`. The same symbol is used in the favicon, header, footer, and standalone error pages. Earlier logo exploration PDFs and exports are historical concepts.
 
 ## Hero background video
 
@@ -29,6 +29,14 @@ The photos are illustrative stock photography, not company staff or completed jo
 - indoor-air-quality.jpg — Fujiphilm, Unsplash: https://unsplash.com/photos/a-white-air-conditioner-sitting-under-a-table-oodKiqDIyCE
 - commercial-hvac.jpg — Arno Senoner, Unsplash: https://unsplash.com/photos/industrial-cooling-fans-on-a-rooftop-cU_hS2TlDZI
 - service-areas.jpg — Nick Adams, Pexels: https://www.pexels.com/photo/aerial-shot-of-houses-in-town-12569258/
+- heating.jpg — Pexels: https://www.pexels.com/photo/technician-repairing-heating-system-in-workshop-34938439/
+- furnace-installation.jpg — Pexels: https://www.pexels.com/photo/technician-maintaining-heating-system-in-workshop-34938442/
+- furnace-repair.jpg — Pexels: https://www.pexels.com/photo/plumber-repairing-power-source-7859953/
+- thermostat.jpg — Pexels: https://www.pexels.com/photo/modern-home-thermostat-adjusted-by-hand-36077581/
+- technician-gauges.jpg — Pexels: https://www.pexels.com/photo/technician-performing-air-conditioning-maintenance-32588555/
+- gauge-check.jpg — Pexels: https://www.pexels.com/photo/person-holding-a-pressure-gauge-6471912/
+
+The six photos above were added on 2026-11-26; photographer names are on the linked pages. The heating photos show wall-mounted heating units (boilers), not forced-air furnaces. about-team.jpg, contact-support.jpg, service-areas.jpg, emergency-ac-repair.jpg and ductless-mini-split.jpg are no longer used on the site.
 
 Photos are downloaded locally from the photographers' stock listings. They have been visually checked for the intended subject; stock-page titles are not always technically accurate. Each of the nine service detail pages uses its own photograph. Background crops are controlled by `imagePosition` in `src/data/services.js`; overview-page crops are set on the page hero.
 

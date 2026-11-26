@@ -2,15 +2,26 @@ import { createApp } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import App from './App.vue'
 import HomeView from './views/HomeView.vue'
-import ServicesView from './views/ServicesView.vue'
+import CategoryView from './views/CategoryView.vue'
 import ServiceDetailView from './views/ServiceDetailView.vue'
 import AboutView from './views/AboutView.vue'
-import AreasView from './views/AreasView.vue'
 import ContactView from './views/ContactView.vue'
 import NotFoundView from './views/NotFoundView.vue'
-import { serviceBySlug } from './data/services'
+import { categories, services } from './data/services'
 import { company } from './data/site'
 import './style.css'
+
+const siteName = company.name + ' ' + company.tagline
+const defaultDescription = siteName + ' provides furnace repair and installation, AC repair and installation, and air duct cleaning in Chicago and the surrounding suburbs.'
+// Addresses from the earlier site structure, sent to the page that replaced them.
+const moved = {
+  '/services': '/',
+  '/service-areas': '/contact',
+  '/services/ac-repair': '/cooling/ac-repair',
+  '/services/ac-installation': '/cooling/ac-installation',
+  '/services/air-duct-cleaning-sealing': '/air-duct/air-duct-cleaning',
+  '/services/indoor-air-quality': '/air-duct/indoor-air-quality',
+}
 
 const router = createRouter({
   history: createWebHistory(),
@@ -18,25 +29,18 @@ const router = createRouter({
     return savedPosition || (to.hash ? { el: to.hash, top: 100 } : { top: 0 })
   },
   routes: [
-    { path: '/', component: HomeView, meta: { title: 'Heating & Cooling Services' } },
-    { path: '/services', component: ServicesView, meta: { title: 'Our HVAC Services' } },
-    { path: '/services/:slug', name: 'service', component: ServiceDetailView },
+    { path: '/', component: HomeView, meta: { title: 'Heating, Cooling & Air Duct Services' } },
+    ...categories.map(category => ({ path: category.path, component: CategoryView, meta: { category: category.slug, title: category.title + ' Services', description: category.intro } })),
+    ...services.map(service => ({ path: service.path, component: ServiceDetailView, meta: { service: service.slug, title: service.title, description: service.intro } })),
     { path: '/about', component: AboutView, meta: { title: 'About Us' } },
-    { path: '/service-areas', component: AreasView, meta: { title: 'Nationwide Service Areas' } },
-    { path: '/contact', component: ContactView, meta: { title: 'Contact & Service Requests' } },
+    { path: '/contact', component: ContactView, meta: { title: 'Contact Us' } },
+    ...Object.entries(moved).map(([path, redirect]) => ({ path, redirect })),
     { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { title: 'Page Not Found' } },
   ],
 })
-router.beforeEach(to => {
-  if (to.name === 'service' && !serviceBySlug(to.params.slug)) {
-    return { name: 'not-found', params: { pathMatch: to.path.slice(1).split('/') }, replace: true }
-  }
-})
 router.afterEach(to => {
-  const service = to.name === 'service' ? serviceBySlug(to.params.slug) : null
-  document.title = (service?.title || to.meta.title) + ' | ' + company.name
+  document.title = to.meta.title + ' | ' + siteName
   const description = document.querySelector('meta[name="description"]')
-  if (description) description.content = service?.intro || 'FL CONSTRUCTION VENTURE offers residential and commercial HVAC services across the United States. Explore AC repair, installation, maintenance, air ducts, and indoor air quality.'
+  if (description) description.content = to.meta.description || defaultDescription
 })
 createApp(App).use(router).mount('#app')
-

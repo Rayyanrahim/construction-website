@@ -32,8 +32,9 @@ onUnmounted(() => robots?.remove())
       </div>
       <nav class="error-links rise" style="--delay: .3s" aria-label="Popular pages">
         <span>Popular pages</span>
-        <RouterLink to="/services">Services</RouterLink>
-        <RouterLink to="/service-areas">Service areas</RouterLink>
+        <RouterLink to="/heating">Heating</RouterLink>
+        <RouterLink to="/cooling">Cooling</RouterLink>
+        <RouterLink to="/air-duct">Air duct</RouterLink>
         <RouterLink to="/about">About us</RouterLink>
       </nav>
     </div>

@@ -51,7 +51,7 @@ footer a { color: #193d59; font-weight: 600; text-decoration: underline; text-un
 <header>
   <a class="brand" href="/" aria-label="${company.name} home">
     <img src="/brand-symbol.svg" alt="" width="48" height="48">
-    <span><strong>FL CONSTRUCTION</strong><small>VENTURE</small></span>
+    <span><strong>${company.name}</strong><small>${company.tagline}</small></span>
   </a>
 </header>
 <main>

@@ -1,18 +1,17 @@
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
-import { services } from '../data/services'
-import { homeFAQs } from '../data/site'
+import { categories } from '../data/services'
+import { company, homeFAQs, visitSteps } from '../data/site'
 import FAQList from '../components/FAQList.vue'
 import ContactBand from '../components/ContactBand.vue'
 import FloodButton from '../components/FloodButton.vue'
 import SplitHeading from '../components/SplitHeading.vue'
 
-const featured = [...services.slice(1), services[0]]
-const workSteps = [
-  { title: 'Tell us what you need', text: 'Share your comfort concerns, property type, and ZIP code. We’ll confirm coverage and the next available service options.' },
-  { title: 'Understand your system', text: 'We assess your equipment and explain what needs attention, so you know what’s behind the problem.' },
-  { title: 'Choose with confidence', text: 'Compare the repair or replacement options, then agree on the scope before any work begins.' },
-  { title: 'Get back to comfortable', text: 'We complete the agreed work, check system operation, and walk you through the care your equipment needs.' },
+const reasons = [
+  { title: 'Clear pricing', text: 'You get the price before the work starts, and the work starts only when you agree.' },
+  { title: 'Repair or replace', text: 'We tell you when a repair is enough and when replacement makes more sense.' },
+  { title: 'Homes and businesses', text: 'We service family homes and commercial buildings such as shops and offices.' },
+  { title: 'Careful, clean work', text: 'We protect the area we work in and leave it the way we found it.' },
 ]
 const serviceTrack = ref(null)
 const atStart = ref(true)
@@ -26,7 +25,7 @@ function updateServicePosition() {
   atStart.value = track.scrollLeft <= 2
   atEnd.value = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2
   const step = track.children[1]?.offsetLeft - track.children[0]?.offsetLeft
-  currentService.value = atEnd.value ? featured.length : Math.min(featured.length, Math.round(track.scrollLeft / (step || 1)) + 1)
+  currentService.value = atEnd.value ? categories.length : Math.min(categories.length, Math.round(track.scrollLeft / (step || 1)) + 1)
 }
 
 function slideServices(direction) {
@@ -98,11 +97,12 @@ onUnmounted(() => {
       </div>
       <div class="container">
         <div class="home-hero-text">
-          <p class="kicker kicker-light reveal rise">Residential & commercial HVAC in Florida</p>
-          <SplitHeading tag="h1" text="Reliable comfort starts with the right HVAC team." />
-          <p class="home-hero-lead reveal rise" style="--delay: .1s">From air conditioning repairs to complete system replacements, FL CONSTRUCTION VENTURE helps Florida homes and businesses stay comfortable year-round.</p>
-          <div class="reveal rise" style="--delay: .2s">
+          <p class="kicker kicker-light reveal rise">Heating · Cooling · Air ducts</p>
+          <SplitHeading tag="h1" text="Heating and cooling service in Chicago and the suburbs." />
+          <p class="home-hero-lead reveal rise" style="--delay: .1s">Furnace and AC repair, new installations, and air duct cleaning. You get a clear price before any work starts.</p>
+          <div class="hero-actions reveal rise" style="--delay: .2s">
             <FloodButton to="/contact">Request service</FloodButton>
+            <a class="button button-outline" :href="'tel:' + company.phone">Call {{ company.phoneDisplay }}</a>
           </div>
         </div>
       </div>
@@ -111,21 +111,21 @@ onUnmounted(() => {
     <!-- ═══ QUICK SERVICES ═══ -->
     <section class="quick-services reveal fade-up">
       <div class="container quick-grid">
-        <RouterLink to="/services/ac-repair"><span class="quick-icon" aria-hidden="true">01</span><div><strong>AC not cooling?</strong><span>Get a professional diagnosis.</span></div><b aria-hidden="true">↗</b></RouterLink>
-        <RouterLink to="/services/ac-installation"><span class="quick-icon" aria-hidden="true">02</span><div><strong>Time for a new system?</strong><span>Plan a properly sized replacement.</span></div><b aria-hidden="true">↗</b></RouterLink>
-        <RouterLink to="/services/hvac-maintenance"><span class="quick-icon" aria-hidden="true">03</span><div><strong>Prepare for peak season.</strong><span>Schedule routine maintenance.</span></div><b aria-hidden="true">↗</b></RouterLink>
+        <RouterLink to="/heating/furnace-repair"><span class="quick-icon" aria-hidden="true">01</span><div><strong>Furnace not heating?</strong><span>Get it diagnosed and repaired.</span></div><b aria-hidden="true">↗</b></RouterLink>
+        <RouterLink to="/cooling/ac-repair"><span class="quick-icon" aria-hidden="true">02</span><div><strong>AC not cooling?</strong><span>Find the fault and fix it.</span></div><b aria-hidden="true">↗</b></RouterLink>
+        <RouterLink to="/air-duct/air-duct-cleaning"><span class="quick-icon" aria-hidden="true">03</span><div><strong>Dusty vents?</strong><span>Have your air ducts inspected.</span></div><b aria-hidden="true">↗</b></RouterLink>
       </div>
     </section>
 
-    <!-- ═══ FEATURED SERVICES ═══ -->
-    <section class="home-services">
+    <!-- ═══ SERVICES ═══ -->
+    <section id="services" class="home-services">
       <div class="container">
         <div class="home-services-head">
           <div>
-            <p class="kicker reveal rise">What we can help with</p>
-            <SplitHeading tag="h2" text="Heating and cooling solutions for every season." />
+            <p class="kicker reveal rise">Our services</p>
+            <SplitHeading tag="h2" text="Heating, cooling, and air ducts." />
           </div>
-          <div class="service-slider-controls reveal rise" role="group" aria-label="Browse services">
+          <div v-if="!(atStart && atEnd)" class="service-slider-controls" role="group" aria-label="Browse services">
             <button class="button service-slider-arrow" type="button" aria-label="Previous services" aria-controls="home-service-slider" :disabled="atStart" @click="slideServices(-1)">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
             </button>
@@ -134,81 +134,96 @@ onUnmounted(() => {
             </button>
           </div>
         </div>
-        <div id="home-service-slider" ref="serviceTrack" class="home-services-grid" role="region" aria-label="HVAC services" @scroll.passive="updateServicePosition">
-          <RouterLink v-for="service in featured" :key="service.slug" :to="'/services/' + service.slug" class="photo-card">
-            <img :src="service.image" :alt="service.imageAlt" :style="{ objectPosition: service.imagePosition }" loading="lazy" />
+        <div id="home-service-slider" ref="serviceTrack" class="home-services-grid" role="region" aria-label="Our services" @scroll.passive="updateServicePosition">
+          <RouterLink v-for="category in categories" :key="category.slug" :to="category.path" class="photo-card">
+            <img :src="category.image" :alt="category.imageAlt" :style="{ objectPosition: category.imagePosition }" loading="lazy" />
             <span class="photo-card-arrow" aria-hidden="true">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 16 16 4M6.5 4H16v9.5" /></svg>
             </span>
             <div class="photo-card-text">
-              <h3>{{ service.title }}</h3>
-              <p>{{ service.short }}</p>
+              <h3>{{ category.title }}</h3>
+              <p>{{ category.short }}</p>
             </div>
           </RouterLink>
         </div>
         <div class="service-slider-status">
           <span>Swipe to explore</span>
-          <progress :value="currentService" :max="featured.length" aria-label="Service carousel position"></progress>
-          <span>{{ currentService }} / {{ featured.length }}</span>
+          <progress :value="currentService" :max="categories.length" aria-label="Service carousel position"></progress>
+          <span>{{ currentService }} / {{ categories.length }}</span>
         </div>
       </div>
     </section>
 
-    <!-- ═══ ABOUT ═══ -->
-    <section class="work-section section-pad" aria-labelledby="work-heading">
+    <!-- ═══ WHY CHOOSE US ═══ -->
+    <section class="section-pad" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-heading reveal fade-up">
+          <div>
+            <p class="kicker">Why choose us</p>
+            <h2 id="why-heading">You approve the price<br />before we start.</h2>
+          </div>
+          <RouterLink class="text-link" to="/about">About us <span aria-hidden="true">↗</span></RouterLink>
+        </div>
+        <div class="process-grid four reveal fade-up delay-1">
+          <article v-for="(reason, i) in reasons" :key="reason.title"><span>0{{ i + 1 }}</span><h3>{{ reason.title }}</h3><p>{{ reason.text }}</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HOW A VISIT WORKS ═══ -->
+    <section class="work-section soft-section section-pad" aria-labelledby="work-heading">
       <div class="container">
         <div class="work-heading-row reveal fade-up">
           <div>
             <p class="kicker">The way we work</p>
             <h2 id="work-heading">What to expect<br />from your service visit.</h2>
           </div>
-          <p>We assess your system, explain the options, and agree on the work with you before getting started.</p>
+          <p>We inspect the system, explain your options, and agree on the price with you before getting started.</p>
         </div>
         <div class="work-layout">
           <div class="work-visual reveal fade-right">
-            <img class="work-photo" src="/images/hvac-installation.jpg" alt="HVAC technician inspecting an outdoor air conditioning unit" loading="lazy" width="900" height="1100" />
+            <img class="work-photo" src="/images/gauge-check.jpg" alt="Technician reading a refrigerant gauge set beside an air conditioning unit" loading="lazy" width="900" height="1100" />
           </div>
           <div class="work-details reveal fade-up delay-1">
             <ol class="work-steps">
-              <li v-for="(step, i) in workSteps" :key="step.title">
+              <li v-for="(step, i) in visitSteps" :key="step.title">
                 <span class="work-step-number" aria-hidden="true">0{{ i + 1 }}</span>
                 <div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div>
               </li>
             </ol>
-            <RouterLink class="text-link" to="/about">Get to know our approach <span aria-hidden="true">↗</span></RouterLink>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═══ COVERAGE ═══ -->
+    <!-- ═══ HOURS & URGENT CALLS ═══ -->
     <section class="comfort-section section-pad" aria-labelledby="comfort-heading">
       <div class="container">
         <div class="comfort-layout">
           <div class="comfort-copy reveal fade-up">
-            <p class="kicker kicker-light">Close to your comfort</p>
-            <h2 id="comfort-heading">HVAC service for<br />Florida properties.</h2>
-            <p>Air conditioning, heating, and ventilation support for homes and commercial properties across Florida.</p>
+            <p class="kicker kicker-light">Urgent breakdown?</p>
+            <h2 id="comfort-heading">Heating or cooling out?<br />Call us first.</h2>
+            <p>Breakdowns get priority during office hours. We are not a 24/7 service, so calls and messages after hours are answered the next working day.</p>
             <div class="comfort-cards">
-              <RouterLink to="/services" class="comfort-card">
-                <h3>Residential HVAC</h3>
-                <p>Cooling, heating, and cleaner indoor air for everyday living.</p>
-                <span class="comfort-card-link">Residential services <b aria-hidden="true">↗</b></span>
-              </RouterLink>
-              <RouterLink to="/services/commercial-hvac" class="comfort-card">
-                <h3>Commercial HVAC</h3>
-                <p>HVAC support for the spaces your team and customers depend on.</p>
-                <span class="comfort-card-link">Commercial services <b aria-hidden="true">↗</b></span>
+              <a :href="'tel:' + company.phone" class="comfort-card">
+                <h3>Urgent repairs</h3>
+                <p>Tell us it is urgent when you call and we offer the earliest visit we have.</p>
+                <span class="comfort-card-link">{{ company.phoneDisplay }} <b aria-hidden="true">↗</b></span>
+              </a>
+              <RouterLink to="/contact" class="comfort-card">
+                <h3>Where we work</h3>
+                <p>{{ company.region }}. Give us your address and we will confirm the visit.</p>
+                <span class="comfort-card-link">Contact us <b aria-hidden="true">↗</b></span>
               </RouterLink>
             </div>
           </div>
           <div class="comfort-visual reveal fade-up delay-1">
-            <img src="/images/service-areas.jpg" alt="Aerial view of a Florida residential community" loading="lazy" width="900" height="1000" />
+            <img src="/images/technician-gauges.jpg" alt="Technician connecting a digital gauge to a cooling system" loading="lazy" width="900" height="1000" />
           </div>
         </div>
         <div class="comfort-footer reveal fade-up">
-          <div><strong>Check availability in your area.</strong><p>Share your ZIP code to confirm coverage and appointment availability.</p></div>
-          <FloodButton to="/service-areas">Check your service area <span aria-hidden="true">↗</span></FloodButton>
+          <div><strong>Need help today?</strong><p>Call or text {{ company.phoneDisplay }} during office hours.</p></div>
+          <div class="hero-actions"><a class="button" :href="'tel:' + company.phone">Call now</a><a class="button button-outline" :href="'sms:' + company.phone">Send a text</a></div>
         </div>
       </div>
     </section>
@@ -219,7 +234,7 @@ onUnmounted(() => {
         <div class="faq-intro reveal fade-up">
           <p class="kicker">Frequently asked questions</p>
           <h2 id="faq-heading">Before you<br />book a service.</h2>
-          <p class="muted">Find answers about your system, service options, and coverage.</p>
+          <p class="muted">Answers about urgent calls, pricing, and the areas we cover.</p>
           <RouterLink class="text-link" to="/contact">Ask us a question <span aria-hidden="true">↗</span></RouterLink>
         </div>
         <div class="home-faq-questions reveal fade-up delay-1">
