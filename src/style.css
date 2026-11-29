@@ -66,9 +66,6 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
 .header-inner { min-height: 91px; display: flex; align-items: center; justify-content: space-between; gap: 25px; }
 .brand { display: inline-flex; flex-shrink: 0; gap: 10px; align-items: center; }
 .brand-symbol { width: 48px; height: 48px; }
-.brand > span { display: grid; gap: 3px; }
-.brand strong { font-size: 18px; line-height: 1.1; letter-spacing: .025em; font-weight: 700; }
-.brand small { font-size: 11px; font-weight: 700; letter-spacing: .3em; }
 .site-header nav { flex: 1; display: flex; align-items: center; gap: 36px; font-size: 15px; font-weight: 500; }
 /* Equal auto margins either side of the links centre them between the logo and the button. */
 .site-header nav > .nav-first, .site-header nav > .button { margin-left: auto; }
@@ -190,9 +187,6 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
 .button-outline:hover { background: #fff; border-color: #fff; color: var(--navy); }
 .site-footer { background: #fff; padding-top: 60px; }
 .footer-grid { display: grid; grid-template-columns: 1.5fr 1.15fr .9fr 1fr; gap: 35px; padding-bottom: 46px; }
-.footer-intro .brand-symbol { width: 34px; height: 34px; }
-.footer-intro .brand strong { font-size: 16px; }
-.footer-intro .brand small { font-size: 10px; }
 .footer-intro > p { color: var(--muted); font-size: 13px; margin: 20px 0 16px; }
 .footer-location { color: #738691; font-size: 11px; }
 .footer-column { display: flex; align-items: flex-start; flex-direction: column; gap: 13px; }
@@ -373,8 +367,6 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
   .utility-contacts a + a { display: none; }
   .utility-bar .container { flex-wrap: wrap; gap: 2px 16px; padding-block: 7px; }
   .utility-contacts a { white-space: nowrap; }
-  .brand strong { font-size: 16px; }
-  .brand small { font-size: 10px; }
   .brand-symbol { width: 36px; height: 36px; }
   .quick-grid { grid-template-columns: 1fr; padding-top: 6px; padding-bottom: 6px; }
   .quick-grid > a, .quick-grid > a:first-child, .quick-grid > a:last-child { padding: 18px 0; border: 0; border-bottom: 1px solid var(--line); }
@@ -428,8 +420,6 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
 }
 @media (max-width: 380px) {
   .container { width: calc(100% - 32px); }
-  .brand strong { font-size: 14px; }
-  .brand small { font-size: 9px; }
   .menu-button { font-size: 12px; gap: 7px; }
   .footer-grid { gap: 25px 15px; }
 }
