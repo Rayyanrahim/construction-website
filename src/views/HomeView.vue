@@ -98,7 +98,7 @@ onUnmounted(() => {
       <div class="container">
         <div class="home-hero-text">
           <p class="kicker kicker-light reveal rise">Heating · Cooling · Air ducts</p>
-          <SplitHeading tag="h1" text="Heating and cooling service in Chicago and the suburbs." />
+          <SplitHeading tag="h1" text="Heating and cooling service." />
           <p class="home-hero-lead reveal rise" style="--delay: .1s">Furnace and AC repair, new installations, and air duct cleaning. You get a clear price before any work starts.</p>
           <div class="hero-actions reveal rise" style="--delay: .2s">
             <FloodButton to="/contact">Request service</FloodButton>
@@ -211,8 +211,8 @@ onUnmounted(() => {
                 <span class="comfort-card-link">{{ company.phoneDisplay }} <b aria-hidden="true">↗</b></span>
               </a>
               <RouterLink to="/contact" class="comfort-card">
-                <h3>Where we work</h3>
-                <p>{{ company.region }}. Give us your address and we will confirm the visit.</p>
+                <h3>Service availability</h3>
+                <p>Share your address and we will confirm whether we can visit.</p>
                 <span class="comfort-card-link">Contact us <b aria-hidden="true">↗</b></span>
               </RouterLink>
             </div>

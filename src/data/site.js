@@ -2,11 +2,10 @@
 export const company = {
   name: 'FL VENTURE',
   tagline: 'HEATING & COOLING',
-  address: '123 Sample Street, Chicago, IL 60601',
+  address: '123 Sample Street',
   phone: '+12025550148',
   phoneDisplay: '(202) 555-0148',
   email: 'hello@example.com',
-  region: 'Chicago & surrounding suburbs',
   hours: [
     { days: 'Monday – Friday', time: '9:00 AM – 5:00 PM' },
     { days: 'Saturday – Sunday', time: 'Closed' },
@@ -24,5 +23,5 @@ export const homeFAQs = [
   { q: 'My heating or cooling has stopped. How fast can you come?', a: 'Call us during office hours and tell us it is urgent. Breakdowns are given priority and we offer the earliest visit we have.' },
   { q: 'Will I know the price before the work starts?', a: 'Yes. We inspect the system, explain the fault, and give you the price. Work starts only after you agree.' },
   { q: 'Should I repair my system or replace it?', a: 'It depends on the fault, the age of the equipment, and the cost of the repair. We price both options so you can compare them.' },
-  { q: 'Which areas do you cover?', a: 'We serve Chicago and the surrounding suburbs. Give us your address when you get in touch and we will confirm the visit.' },
+  { q: 'Can you come to my address?', a: 'Send us your address and describe the service you need. We will confirm whether we can schedule a visit.' },
 ]

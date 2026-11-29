@@ -12,7 +12,7 @@ import { company } from './data/site'
 import './style.css'
 
 const siteName = company.name + ' ' + company.tagline
-const defaultDescription = siteName + ' provides furnace repair and installation, AC repair and installation, and air duct cleaning in Chicago and the surrounding suburbs.'
+const defaultDescription = siteName + ' provides furnace repair and installation, AC repair and installation, and air duct cleaning for homes and businesses.'
 // Addresses from the earlier site structure, sent to the page that replaced them.
 const moved = {
   '/services': '/',
