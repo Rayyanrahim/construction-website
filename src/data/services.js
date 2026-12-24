@@ -21,7 +21,6 @@ const groups = [
       { q: 'My furnace is running but the house is still cold. What should I check?', a: 'Make sure the thermostat is set to heat and the filter is not clogged. If the air is still cool, switch the system off and call us so we can find the cause.' },
       { q: 'How often should a furnace be serviced?', a: 'Once a year, before the heating season, is the usual guidance. Follow the manufacturer’s schedule if it asks for more.' },
       { q: 'Will I know the price before the work starts?', a: 'Yes. We inspect the furnace, explain what we found, and give you the price. Work starts only after you agree.' },
-      { q: 'Do you repair furnaces at night?', a: 'No. Our technicians work during office hours. Calls and messages received after hours are answered the next working day.' },
     ],
     services: [
       {
@@ -71,7 +70,6 @@ const groups = [
       { q: 'My AC is running but not cooling. What should I do?', a: 'Check that the thermostat is set to cool and that the filter is clean. If the air is still warm, switch the system off and call us.' },
       { q: 'How often should an air conditioner be serviced?', a: 'Once a year, ahead of summer, is the usual guidance. Follow the manufacturer’s schedule if it differs.' },
       { q: 'Will I know the price before the work starts?', a: 'Yes. We inspect the system, explain the fault, and give you the price. Work starts only after you agree.' },
-      { q: 'Do you repair air conditioners at night?', a: 'No. Our technicians work during office hours. Calls and messages received after hours are answered the next working day.' },
     ],
     services: [
       {

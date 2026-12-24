@@ -8,10 +8,10 @@ import FloodButton from '../components/FloodButton.vue'
 import SplitHeading from '../components/SplitHeading.vue'
 
 const reasons = [
+  { title: 'Certified and experienced', text: 'Our certified technicians bring more than 5 years of hands-on heating and cooling experience to every job.' },
+  { title: 'Residential and commercial', text: 'We service family homes and commercial buildings such as shops, offices, and restaurants.' },
   { title: 'Clear pricing', text: 'You get the price before the work starts, and the work starts only when you agree.' },
-  { title: 'Repair or replace', text: 'We tell you when a repair is enough and when replacement makes more sense.' },
-  { title: 'Homes and businesses', text: 'We service family homes and commercial buildings such as shops and offices.' },
-  { title: 'Careful, clean work', text: 'We protect the area we work in and leave it the way we found it.' },
+  { title: '24/7 emergency line', text: 'Heating or cooling breakdown? Call us any time, day or night.' },
 ]
 const serviceTrack = ref(null)
 const atStart = ref(true)
@@ -97,9 +97,9 @@ onUnmounted(() => {
       </div>
       <div class="container">
         <div class="home-hero-text">
-          <p class="kicker kicker-light reveal rise">Heating · Cooling · Air ducts</p>
+          <p class="kicker kicker-light reveal rise">Residential &amp; commercial · 24/7 emergency</p>
           <SplitHeading tag="h1" text="Heating and cooling service." />
-          <p class="home-hero-lead reveal rise" style="--delay: .1s">Furnace and AC repair, new installations, and air duct cleaning. You get a clear price before any work starts.</p>
+          <p class="home-hero-lead reveal rise" style="--delay: .1s">Furnace and AC repair, new installations, and air duct cleaning for homes and businesses. Certified technicians with 5+ years of experience, and a clear price before any work starts.</p>
           <div class="hero-actions reveal rise" style="--delay: .2s">
             <FloodButton to="/contact">Request service</FloodButton>
             <a class="button button-outline" :href="'tel:' + company.phone">Call {{ company.phoneDisplay }}</a>
@@ -160,7 +160,7 @@ onUnmounted(() => {
         <div class="section-heading reveal fade-up">
           <div>
             <p class="kicker">Why choose us</p>
-            <h2 id="why-heading">You approve the price<br />before we start.</h2>
+            <h2 id="why-heading">Experienced technicians<br />you can rely on.</h2>
           </div>
           <RouterLink class="text-link" to="/about">About us <span aria-hidden="true">↗</span></RouterLink>
         </div>
@@ -196,23 +196,23 @@ onUnmounted(() => {
       </div>
     </section>
 
-    <!-- ═══ HOURS & URGENT CALLS ═══ -->
+    <!-- ═══ 24/7 EMERGENCY ═══ -->
     <section class="comfort-section section-pad" aria-labelledby="comfort-heading">
       <div class="container">
         <div class="comfort-layout">
           <div class="comfort-copy reveal fade-up">
-            <p class="kicker kicker-light">Urgent breakdown?</p>
+            <p class="kicker kicker-light">24/7 emergency service</p>
             <h2 id="comfort-heading">Heating or cooling out?<br />Call us first.</h2>
-            <p>Breakdowns get priority during office hours. We are not a 24/7 service, so calls and messages after hours are answered the next working day.</p>
+            <p>Call any time, day or night. Breakdowns get priority and we arrange the earliest visit we can.</p>
             <div class="comfort-cards">
               <a :href="'tel:' + company.phone" class="comfort-card">
-                <h3>Urgent repairs</h3>
-                <p>Tell us it is urgent when you call and we offer the earliest visit we have.</p>
+                <h3>Emergency repairs</h3>
+                <p>Tell us it is an emergency when you call and a technician is sent out as early as possible.</p>
                 <span class="comfort-card-link">{{ company.phoneDisplay }} <b aria-hidden="true">↗</b></span>
               </a>
               <RouterLink to="/contact" class="comfort-card">
-                <h3>Service availability</h3>
-                <p>Share your address and we will confirm whether we can visit.</p>
+                <h3>Book a service visit</h3>
+                <p>Share your address and the service you need, and we will schedule a time that suits you.</p>
                 <span class="comfort-card-link">Contact us <b aria-hidden="true">↗</b></span>
               </RouterLink>
             </div>
@@ -222,7 +222,7 @@ onUnmounted(() => {
           </div>
         </div>
         <div class="comfort-footer reveal fade-up">
-          <div><strong>Need help today?</strong><p>Call or text {{ company.phoneDisplay }} during office hours.</p></div>
+          <div><strong>Need help now?</strong><p>Call {{ company.phoneDisplay }}. Our emergency line is open 24/7.</p></div>
           <div class="hero-actions"><a class="button" :href="'tel:' + company.phone">Call now</a><a class="button button-outline" :href="'sms:' + company.phone">Send a text</a></div>
         </div>
       </div>
