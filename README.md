@@ -24,15 +24,14 @@ The phone and email in `src/data/site.js` are real and used across the whole sit
 
 ## Contact form
 
-The form sends each request to `netlify/functions/contact.mjs`, a small function on Netlify's free plan. It checks the request and saves it in Netlify Forms, which emails it to the business inbox. No mailbox password is needed. The site itself stays static: build it and upload the contents of `dist` to any hosting.
+The form sends each request to `netlify/functions/contact.mjs`, a small function on Netlify's free plan. It emails the request with Nodemailer through the business mailbox. The site itself stays static: build it and upload the contents of `dist` to any hosting.
 
-The function can also email requests itself with Nodemailer, through the business mailbox. That is switched off for now because GoDaddy refuses the mailbox login (error 535). Once the login works, replace `saveInNetlifyForms` with `sendWithNodemailer` in `netlify/functions/contact.mjs`. Nodemailer can't run inside the built site, because browsers can't send mail and every visitor could read the password.
+Nodemailer can't run inside the built site, because browsers can't send mail and the mailbox password would be readable by every visitor.
 
 ### One-time setup
 
 1. In Netlify, import this GitHub repository. `netlify.toml` holds the build settings.
-2. In the Netlify project, open **Forms**, select **Enable form detection** and deploy again. Then add an email notification to the business address under **Submission notifications**. An address outside the Netlify team has to be confirmed from its inbox first.
-   For Nodemailer, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` as environment variables instead (see `.env.example`).
+2. In the Netlify project's environment variables, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` (see `.env.example`), then deploy again.
 3. Put the function's address in `.env.production` as `VITE_CONTACT_URL`, for example `https://your-project.netlify.app/api/contact`.
 4. Run `npm run build` and upload `dist`.
 

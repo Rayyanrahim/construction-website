@@ -1,4 +1,4 @@
-// Checks a contact form request and passes it on, by default as an email sent with Nodemailer.
+// Checks a contact form request and emails it with Nodemailer.
 // Used by netlify/functions/contact.mjs on the live site, by vite.config.js while
 // developing, and by server.js on hosting that runs Node.
 import nodemailer from 'nodemailer'
@@ -62,17 +62,8 @@ function createTransport(env) {
   })
 }
 
-// Emails a request through the business mailbox.
-export async function sendWithNodemailer(data, env = process.env) {
-  if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS) {
-    throw Object.assign(new Error('SMTP_HOST, SMTP_USER or SMTP_PASS is missing. See .env.example.'), { code: 'NOT_SET_UP' })
-  }
-  await createTransport(env).sendMail(buildMail(data, env))
-}
-
 // Takes one request in plain form, so any kind of server can use it.
-// `deliver` passes a checked request on, and throws if that didn't work.
-export function createContactService(deliver = sendWithNodemailer) {
+export function createContactService(env = process.env) {
   let recent = []
   return async function contact({ method, contentType, text, visitor }) {
     if (method !== 'POST') return { status: 405, body: { error: 'Method not allowed.' } }
@@ -91,6 +82,11 @@ export function createContactService(deliver = sendWithNodemailer) {
     const { data, error } = validate(body)
     if (error) return { status: 400, body: { error } }
 
+    if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS) {
+      console.error('Contact form: SMTP_HOST, SMTP_USER or SMTP_PASS is missing. See .env.example.')
+      return { status: 503, body: { error: 'Online requests are not available right now.' } }
+    }
+
     const now = Date.now()
     recent = recent.filter(entry => now - entry.time < WINDOW)
     if (recent.length >= MAX_TOTAL || recent.filter(entry => entry.visitor === visitor).length >= MAX_PER_VISITOR) {
@@ -99,11 +95,10 @@ export function createContactService(deliver = sendWithNodemailer) {
     recent.push({ visitor, time: now })
 
     try {
-      await deliver(data)
+      await createTransport(env).sendMail(buildMail(data, env))
       return { status: 200, body: { ok: true } }
     } catch (error) {
-      console.error('Contact form: sending failed.', error.code || '', error.message)
-      if (error.code === 'NOT_SET_UP') return { status: 503, body: { error: 'Online requests are not available right now.' } }
+      console.error('Contact form: email failed.', error.code || '', error.message)
       return { status: 502, body: { error: 'Your request could not be sent.' } }
     }
   }
@@ -111,7 +106,7 @@ export function createContactService(deliver = sendWithNodemailer) {
 
 // The same service for a plain Node server.
 export function createContactHandler(env = process.env) {
-  const contact = createContactService(data => sendWithNodemailer(data, env))
+  const contact = createContactService(env)
   return async function handleContact(req, res) {
     const chunks = []
     let size = 0
