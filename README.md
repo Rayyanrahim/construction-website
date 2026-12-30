@@ -14,28 +14,30 @@ Addresses the app doesn't know show the 404 screen in `src/views/NotFoundView.vu
 
 `public/.htaccess` points Apache at those pages and sends app routes to `index.html`. On other hosting, set the same two things up in that host's own settings.
 
+## Old saved page
+
+`public/sw.js` clears the "Launching Soon" page that GoDaddy saved in the browsers of people who visited before launch.
+
 ## Contact details
 
 The phone and email in `src/data/site.js` are real and used across the whole site. The address there is still a sample and isn't shown on any page.
 
 ## Contact form
 
-The form posts to `/api/contact`. `server/contact.js` checks the request and emails it with Nodemailer (free) through the business mailbox.
+The form sends each request to `netlify/functions/contact.mjs`, a small function on Netlify's free plan. It emails the request with Nodemailer through the business mailbox. The site itself stays static: build it and upload the contents of `dist` to any hosting.
 
-1. Copy `.env.example` to `.env` and put the mailbox password in `SMTP_PASS`. Never commit `.env`.
-2. Restart `npm run dev`; the form then sends real email.
+Nodemailer can't run inside the built site, because browsers can't send mail and the mailbox password would be readable by every visitor.
 
-For the live site, run `npm run build` and then `npm start`, with the same settings given to the host as environment variables. The hosting must run Node 20.12 or newer and allow outgoing SMTP. Uploading only `dist` to static hosting leaves the form without a backend, and visitors are offered text and email links instead.
+### One-time setup
 
-### Normal PHP hosting (Hostinger and similar)
+1. In Netlify, import this GitHub repository. `netlify.toml` holds the build settings.
+2. In the Netlify project's environment variables, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` (see `.env.example`), then deploy again.
+3. Put the function's address in `.env.production` as `VITE_CONTACT_URL`, for example `https://your-project.netlify.app/api/contact`.
+4. Run `npm run build` and upload `dist`.
 
-`php/api/contact.php` does the same job as `server/contact.js` with PHPMailer (free), for hosting that can't run Node.
+If the request can't be sent, visitors are offered text and email links instead.
 
-1. Once: run `composer install` in the `php` folder.
-2. Run `npm run package:php`. The complete site is written to `deploy/hostinger-php`.
-3. Upload its contents to `public_html`, then put the mailbox password in `public_html/api/config.php` on the hosting. Uploading `config.php` again clears the password.
-
-Run `npm run test:php` after packaging to check it. Keep `server/contact.js` and `php/api/contact.php` in step when changing the form.
+To try it on this computer, copy `.env.example` to `.env`, fill in the password and run `npm run dev`; the form then sends real email. Never commit `.env`.
 
 ### Tests
 

@@ -29,7 +29,7 @@ async function sendRequest() {
   if (status.value === 'sending') return
   status.value = 'sending'
   try {
-    const response = await fetch('/api/contact', {
+    const response = await fetch(import.meta.env.VITE_CONTACT_URL || '/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...form.value, website: website.value }),

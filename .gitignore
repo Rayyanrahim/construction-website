@@ -31,4 +31,3 @@ dist-ssr
 
 # Zip files for uploading to hosting
 deploy
-php/vendor

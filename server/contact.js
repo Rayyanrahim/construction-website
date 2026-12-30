@@ -1,5 +1,6 @@
-// Receives the contact form (POST /api/contact) and emails it with Nodemailer.
-// Used by server.js on the live site and by vite.config.js while developing.
+// Checks a contact form request and emails it with Nodemailer.
+// Used by netlify/functions/contact.mjs on the live site, by vite.config.js while
+// developing, and by server.js on hosting that runs Node.
 import nodemailer from 'nodemailer'
 import { company } from '../src/data/site.js'
 import { serviceBySlug } from '../src/data/services.js'
@@ -61,59 +62,67 @@ function createTransport(env) {
   })
 }
 
-async function readJson(req) {
-  const chunks = []
-  let size = 0
-  for await (const chunk of req) {
-    size += chunk.length
-    if (size > MAX_BODY) throw Object.assign(new Error('Too large'), { status: 413 })
-    chunks.push(chunk)
-  }
-  return JSON.parse(Buffer.concat(chunks).toString('utf8'))
-}
-
-export function createContactHandler(env = process.env) {
+// Takes one request in plain form, so any kind of server can use it.
+export function createContactService(env = process.env) {
   let recent = []
-  return async function handleContact(req, res) {
-    const reply = (status, body) => {
-      res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
-      res.end(JSON.stringify(body))
-    }
-    if (req.method !== 'POST') return reply(405, { error: 'Method not allowed.' })
-    if (!req.headers['content-type']?.startsWith('application/json')) return reply(415, { error: 'Unsupported request.' })
+  return async function contact({ method, contentType, text, visitor }) {
+    if (method !== 'POST') return { status: 405, body: { error: 'Method not allowed.' } }
+    if (!contentType?.startsWith('application/json')) return { status: 415, body: { error: 'Unsupported request.' } }
+    if (Buffer.byteLength(text) > MAX_BODY) return { status: 413, body: { error: 'The request could not be read.' } }
 
     let body
     try {
-      body = await readJson(req)
-    } catch (error) {
-      return reply(error.status || 400, { error: 'The request could not be read.' })
+      body = JSON.parse(text)
+    } catch {
+      return { status: 400, body: { error: 'The request could not be read.' } }
     }
     // Hidden field that people never see. Bots fill it in, so pretend it worked.
-    if (body?.website) return reply(200, { ok: true })
+    if (body?.website) return { status: 200, body: { ok: true } }
 
     const { data, error } = validate(body)
-    if (error) return reply(400, { error })
+    if (error) return { status: 400, body: { error } }
 
     if (!env.SMTP_HOST || !env.SMTP_USER || !env.SMTP_PASS) {
       console.error('Contact form: SMTP_HOST, SMTP_USER or SMTP_PASS is missing. See .env.example.')
-      return reply(503, { error: 'Online requests are not available right now.' })
+      return { status: 503, body: { error: 'Online requests are not available right now.' } }
     }
 
-    // Behind a hosting proxy, the last forwarded address is the one the proxy itself saw.
-    const visitor = req.headers['x-forwarded-for']?.split(',').pop().trim() || req.socket.remoteAddress
     const now = Date.now()
     recent = recent.filter(entry => now - entry.time < WINDOW)
     if (recent.length >= MAX_TOTAL || recent.filter(entry => entry.visitor === visitor).length >= MAX_PER_VISITOR) {
-      return reply(429, { error: 'Too many requests were sent. Please try again later.' })
+      return { status: 429, body: { error: 'Too many requests were sent. Please try again later.' } }
     }
     recent.push({ visitor, time: now })
 
     try {
       await createTransport(env).sendMail(buildMail(data, env))
-      reply(200, { ok: true })
+      return { status: 200, body: { ok: true } }
     } catch (error) {
       console.error('Contact form: email failed.', error.code || '', error.message)
-      reply(502, { error: 'Your request could not be sent.' })
+      return { status: 502, body: { error: 'Your request could not be sent.' } }
     }
+  }
+}
+
+// The same service for a plain Node server.
+export function createContactHandler(env = process.env) {
+  const contact = createContactService(env)
+  return async function handleContact(req, res) {
+    const chunks = []
+    let size = 0
+    for await (const chunk of req) {
+      size += chunk.length
+      // One chunk over the limit is enough for the service to refuse it.
+      if (size - chunk.length <= MAX_BODY) chunks.push(chunk)
+    }
+    const { status, body } = await contact({
+      method: req.method,
+      contentType: req.headers['content-type'],
+      text: Buffer.concat(chunks).toString('utf8'),
+      // Behind a hosting proxy, the last forwarded address is the one the proxy itself saw.
+      visitor: req.headers['x-forwarded-for']?.split(',').pop().trim() || req.socket.remoteAddress,
+    })
+    res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+    res.end(JSON.stringify(body))
   }
 }

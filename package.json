@@ -8,9 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server.js",
-    "package:php": "vite build && node scripts/package-php.js",
-    "test": "node --test server/contact.test.js",
-    "test:php": "node --test php/contact.test.js"
+    "test": "node --test server/contact.test.js netlify/contact.test.js"
   },
   "dependencies": {
     "nodemailer": "^10.1.1",

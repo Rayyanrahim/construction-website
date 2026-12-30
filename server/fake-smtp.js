@@ -20,7 +20,7 @@ export function fakeSmtp({ rejectLogin = false } = {}) {
           if (line === '.') { mail.reading = false; mails.push(mail); mail = null; say('250 saved') }
           else mail.body += line + '\n'
         } else if (/^EHLO/i.test(line)) say('250-test\r\n250 AUTH PLAIN')
-        // PHPMailer sends the login on its own line, Nodemailer on the same one.
+        // Some mail clients send the login on its own line, Nodemailer on the same one.
         else if (/^AUTH PLAIN$/i.test(line)) { login = true; say('334 ') }
         else if (login || /^AUTH/i.test(line)) { login = false; say(rejectLogin ? '535 wrong password' : '235 ok') }
         else if (/^MAIL FROM/i.test(line)) { mail = { from: line, to: '', body: '' }; say('250 ok') }
