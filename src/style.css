@@ -257,6 +257,7 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
 .contact-direct > div { display: grid; gap: 6px; }
 .contact-direct span { font-size: 11px; color: #74858f; text-transform: uppercase; letter-spacing: .1em; }
 .contact-direct a { font-size: 20px; font-weight: 500; }
+.contact-direct a[href^="tel:"], .contact-direct a[href^="sms:"] { white-space: nowrap; }
 .contact-sample { border-left: 2px solid #e9a584; padding-left: 16px; font-size: 12px; color: #6c7d88; max-width: 340px; }
 .contact-sample strong { color: #4c6475; font-weight: 600; }
 .contact-location { display: flex; gap: 15px; margin-top: 30px; align-items: center; font-size: 13px; }
@@ -273,6 +274,8 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: #8998a1; font-weight: 400; }
 .form-submit { width: 100%; justify-content: space-between; }
 .contact-form .form-note { font-size: 11px; line-height: 1.7; margin: 14px 0 0; }
+.form-trap { position: absolute; left: -9999px; }
+.form-submit:disabled { opacity: .65; cursor: progress; }
 .request-ready { margin-top: 25px; padding: 20px; background: var(--soft); border-left: 2px solid var(--blue); }
 .request-ready h3 { font-size: 17px; margin-bottom: 10px; }
 .request-ready p { font-size: 13px; color: var(--muted); }
@@ -332,7 +335,7 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
   .service-card > img { height: 185px; }
   .contact-grid { grid-template-columns: 1fr; gap: 35px; }
   .contact-copy { max-width: 630px; }
-  .contact-direct { display: flex; gap: 35px; }
+  .contact-direct { display: flex; flex-wrap: wrap; gap: 24px 35px; }
   .contact-sample { max-width: 500px; }
   .contact-copy h1 br { display: none; }
   .zip-form > div { flex-wrap: wrap; }

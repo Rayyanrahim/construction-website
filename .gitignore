@@ -25,3 +25,10 @@ dist-ssr
 
 # Testing & temp
 .playwright-mcp
+
+# Mailbox password
+.env
+
+# Zip files for uploading to hosting
+deploy
+php/vendor

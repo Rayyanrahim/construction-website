@@ -16,8 +16,29 @@ Addresses the app doesn't know show the 404 screen in `src/views/NotFoundView.vu
 
 ## Contact details
 
-The phone, email, address and office hours in `src/data/site.js` are samples requested by the owner. The contact page explicitly identifies them as samples. The form prepares an email draft or downloads a text request; there is no server submission or booking backend.
+The phone and email in `src/data/site.js` are real and used across the whole site. The address there is still a sample and isn't shown on any page.
 
-When official contact details arrive, replace the shared values and update the sample notices in `ContactView.vue` and `SiteFooter.vue`. Connect a form endpoint if direct online submission is needed.
+## Contact form
+
+The form posts to `/api/contact`. `server/contact.js` checks the request and emails it with Nodemailer (free) through the business mailbox.
+
+1. Copy `.env.example` to `.env` and put the mailbox password in `SMTP_PASS`. Never commit `.env`.
+2. Restart `npm run dev`; the form then sends real email.
+
+For the live site, run `npm run build` and then `npm start`, with the same settings given to the host as environment variables. The hosting must run Node 20.12 or newer and allow outgoing SMTP. Uploading only `dist` to static hosting leaves the form without a backend, and visitors are offered text and email links instead.
+
+### Normal PHP hosting (Hostinger and similar)
+
+`php/api/contact.php` does the same job as `server/contact.js` with PHPMailer (free), for hosting that can't run Node.
+
+1. Once: run `composer install` in the `php` folder.
+2. Run `npm run package:php`. The complete site is written to `deploy/hostinger-php`.
+3. Upload its contents to `public_html`, then put the mailbox password in `public_html/api/config.php` on the hosting. Uploading `config.php` again clears the password.
+
+Run `npm run test:php` after packaging to check it. Keep `server/contact.js` and `php/api/contact.php` in step when changing the form.
+
+### Tests
+
+Run `npm test` to check the form against a mail server on this computer; it sends no real email.
 
 The three service groups (Heating, Cooling, Air Duct) and the services under them are defined in `src/data/services.js`. Photo sources are listed in `ASSET-CREDITS.md`. Images and the DM Sans font are served locally.

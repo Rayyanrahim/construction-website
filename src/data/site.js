@@ -1,12 +1,11 @@
-// Email and address are samples. Replace them with the real details before launch.
+// The address is a sample. Replace it with the real one before showing it on the site.
 export const company = {
   name: 'FL VENTURE',
   tagline: 'HEATING & COOLING',
   address: '123 Sample Street',
   phone: '+15126788746',
   phoneDisplay: '(512) 678-8746',
-  email: 'hello@example.com',
-  sampleContact: true,
+  email: 'info@floridaconstructionventure.com',
 }
 export const visitSteps = [
   { title: 'Tell us what is wrong', text: 'Call, text, or send the form with the problem and your address. We confirm a visit time with you.' },

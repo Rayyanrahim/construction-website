@@ -16,6 +16,9 @@ ErrorDocument 504 /504.html
   RewriteEngine On
   RewriteBase /
   RewriteRule ^index\.html$ - [L]
+  # The contact form, on hosting that uses the PHP version.
+  RewriteCond %{DOCUMENT_ROOT}/api/contact.php -f
+  RewriteRule ^api/contact/?$ api/contact.php [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
