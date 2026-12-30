@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # These are public (the address is shown on the site), so finding them in the code is fine.
+  # SMTP_PASS is left out on purpose: the build must still stop if the password ever appears.
+  SECRETS_SCAN_OMIT_KEYS = "SMTP_HOST,SMTP_PORT,SMTP_USER,CONTACT_TO"
 
 [functions]
   node_bundler = "esbuild"
