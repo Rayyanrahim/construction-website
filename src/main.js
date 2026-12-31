@@ -6,6 +6,7 @@ import CategoryView from './views/CategoryView.vue'
 import ServiceDetailView from './views/ServiceDetailView.vue'
 import AboutView from './views/AboutView.vue'
 import ContactView from './views/ContactView.vue'
+import ThankYouView from './views/ThankYouView.vue'
 import NotFoundView from './views/NotFoundView.vue'
 import { categories, services } from './data/services'
 import { company } from './data/site'
@@ -34,6 +35,7 @@ const router = createRouter({
     ...services.map(service => ({ path: service.path, component: ServiceDetailView, meta: { service: service.slug, title: service.title, description: service.intro } })),
     { path: '/about', component: AboutView, meta: { title: 'About Us' } },
     { path: '/contact', component: ContactView, meta: { title: 'Contact Us' } },
+    { path: '/thank-you', component: ThankYouView, meta: { title: 'Request Sent' } },
     ...Object.entries(moved).map(([path, redirect]) => ({ path, redirect })),
     { path: '/:pathMatch(.*)*', name: 'not-found', component: NotFoundView, meta: { title: 'Page Not Found' } },
   ],

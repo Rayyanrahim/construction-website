@@ -35,7 +35,7 @@ Nodemailer can't run inside the built site, because browsers can't send mail and
 3. Put the function's address in `.env.production` as `VITE_CONTACT_URL`, for example `https://your-project.netlify.app/api/contact`.
 4. Run `npm run build` and upload `dist`.
 
-If the request can't be sent, visitors are offered text and email links instead.
+The form checks each field in the browser first. Once a request is sent, the visitor lands on the thank-you page at `/thank-you` (`src/views/ThankYouView.vue`). If the request can't be sent, visitors stay on the form and are offered text and email links instead.
 
 To try it on this computer, copy `.env.example` to `.env`, fill in the password and run `npm run dev`; the form then sends real email. Never commit `.env`.
 

@@ -1,11 +1,12 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { company } from '../data/site'
 import { categories, serviceBySlug } from '../data/services'
 import { fieldError, limits } from '../data/contactRules'
 const route = useRoute()
-const status = ref('idle') // idle, sending, sent or failed
+const router = useRouter()
+const status = ref('idle') // idle, sending or failed
 const errorText = ref('')
 const website = ref('') // Hidden from people; only bots fill it in.
 const form = ref({
@@ -44,7 +45,6 @@ async function sendRequest() {
   for (const key of checked) touched[key] = true
   const firstWrong = checked.find(key => errors.value[key])
   if (firstWrong) {
-    status.value = 'idle'
     document.getElementById('contact-' + firstWrong)?.focus()
     return
   }
@@ -62,10 +62,8 @@ async function sendRequest() {
       status.value = 'failed'
       return
     }
-    status.value = 'sent'
-    form.value.message = ''
-    // The emptied message is not a mistake, so start over without messages.
-    for (const key of checked) touched[key] = false
+    // The button keeps saying "Sending…" until the thank-you page takes over.
+    router.push('/thank-you')
   } catch {
     errorText.value = 'We could not confirm that your request was sent.'
     status.value = 'failed'
@@ -97,5 +95,5 @@ function downloadRequest() {
       <div class="field"><label for="contact-property">Property type</label><select id="contact-property" v-model="form.property"><option>Home</option><option>Business</option><option>Other</option></select></div>
     </div>
     <div class="field"><label for="contact-message">What is happening?</label><textarea v-model="form.message" v-bind="field('message')" rows="4" placeholder="Describe the problem and when it started." required></textarea><p v-if="shown.message" id="contact-message-error" class="field-error">{{ shown.message }}</p></div>
-    <div class="form-trap" aria-hidden="true"><label>Website<input v-model="website" name="website" tabindex="-1" autocomplete="off" /></label></div><button class="button form-submit" type="submit" :disabled="status === 'sending'">{{ status === 'sending' ? 'Sending…' : 'Send request' }} <span aria-hidden="true">↗</span></button><p class="form-note">Form not working, or need a faster answer? Call or text <a class="inline-link" :href="'tel:' + company.phone">{{ company.phoneDisplay }}</a>.</p><div v-if="status === 'sent'" class="request-ready" role="status"><h3>Your request was sent.</h3><p>Thank you. We will contact you by phone or text to confirm the visit.</p></div><div v-if="status === 'failed'" class="request-ready" role="alert"><h3>{{ errorText }}</h3><p>Check the form and try again, or send the request another way.</p><a :href="textDraft" class="text-link">Send as a text message <span aria-hidden="true">↗</span></a><br /><a :href="emailDraft" class="text-link">Send as an email <span aria-hidden="true">↗</span></a><br /><button class="text-link" type="button" @click="downloadRequest">Save request as a text file <span aria-hidden="true">↓</span></button></div></form>
+    <div class="form-trap" aria-hidden="true"><label>Website<input v-model="website" name="website" tabindex="-1" autocomplete="off" /></label></div><button class="button form-submit" type="submit" :disabled="status === 'sending'">{{ status === 'sending' ? 'Sending…' : 'Send request' }} <span aria-hidden="true">↗</span></button><p class="form-note">Form not working, or need a faster answer? Call or text <a class="inline-link" :href="'tel:' + company.phone">{{ company.phoneDisplay }}</a>.</p><div v-if="status === 'failed'" class="request-ready" role="alert"><h3>{{ errorText }}</h3><p>Check the form and try again, or send the request another way.</p><a :href="textDraft" class="text-link">Send as a text message <span aria-hidden="true">↗</span></a><br /><a :href="emailDraft" class="text-link">Send as an email <span aria-hidden="true">↗</span></a><br /><button class="text-link" type="button" @click="downloadRequest">Save request as a text file <span aria-hidden="true">↓</span></button></div></form>
 </div></section></main></template>
