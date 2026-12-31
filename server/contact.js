@@ -4,12 +4,12 @@
 import nodemailer from 'nodemailer'
 import { company } from '../src/data/site.js'
 import { serviceBySlug } from '../src/data/services.js'
+import { emailPattern, limits, zipPattern } from '../src/data/contactRules.js'
 
 const MAX_BODY = 20_000
 const WINDOW = 60 * 60 * 1000
 const MAX_PER_VISITOR = 5
 const MAX_TOTAL = 60
-const limits = { name: 100, email: 200, phone: 40, zip: 10, service: 100, property: 20, message: 5000 }
 
 export function validate(body) {
   const data = {}
@@ -20,8 +20,8 @@ export function validate(body) {
     data[key] = key === 'message' ? value : value.replace(/[\r\n]+/g, ' ')
   }
   if (!data.name || !data.phone || !data.message) return { error: 'Please fill in your name, phone number, and message.' }
-  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(data.email)) return { error: 'Please enter a valid email address.' }
-  if (!/^\d{5}(-\d{4})?$/.test(data.zip)) return { error: 'Please enter a valid US ZIP code.' }
+  if (!emailPattern.test(data.email)) return { error: 'Please enter a valid email address.' }
+  if (!zipPattern.test(data.zip)) return { error: 'Please enter a valid US ZIP code.' }
   return { data }
 }
 

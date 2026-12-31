@@ -8,7 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "start": "node server.js",
-    "test": "node --test server/contact.test.js netlify/contact.test.js"
+    "test": "node --test server/contact.test.js netlify/contact.test.js src/data/contactRules.test.js"
   },
   "dependencies": {
     "nodemailer": "^10.1.1",
