@@ -28,7 +28,7 @@ The form sends each request to `netlify/functions/contact.mjs`, a small function
 
 Nodemailer can't run inside the built site, because browsers can't send mail and the mailbox password would be readable by every visitor.
 
-### One-time setup
+### One-time setup with Netlify
 
 1. In Netlify, import this GitHub repository. `netlify.toml` holds the build settings.
 2. In the Netlify project's environment variables, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER` and `SMTP_PASS` (see `.env.example`), then deploy again.
@@ -38,6 +38,17 @@ Nodemailer can't run inside the built site, because browsers can't send mail and
 The form checks each field in the browser first. Once a request is sent, the visitor lands on the thank-you page at `/thank-you` (`src/views/ThankYouView.vue`). If the request can't be sent, visitors stay on the form and are offered text and email links instead.
 
 To try it on this computer, copy `.env.example` to `.env`, fill in the password and run `npm run dev`; the form then sends real email. Never commit `.env`.
+
+### PHP hosting (Hostinger and similar)
+
+On hosting that runs PHP but not Node, `php/api/contact.php` does the same job as `server/contact.js` with PHPMailer, and Netlify isn't needed.
+
+1. Once: run `composer install` in the `php` folder.
+2. Run `npm run package:php`. The complete site is written to `deploy/hostinger-php`; its form posts to `/api/contact` on the same site.
+3. Upload the contents of that folder to `public_html`.
+4. On the hosting, create a file named `.env` one folder above `public_html` (next to it, not inside it), with the lines from `.env.example` and the mailbox password. Files there can't be opened from the internet, and `contact.php` reads its settings from that file.
+
+Run `npm run test:php` after packaging to check it. Keep `server/contact.js` and `php/api/contact.php` in step when changing the form.
 
 ### Tests
 

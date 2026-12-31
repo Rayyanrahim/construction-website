@@ -31,3 +31,6 @@ dist-ssr
 
 # Zip files for uploading to hosting
 deploy
+
+# PHPMailer, fetched with `composer install` in the php folder
+php/vendor

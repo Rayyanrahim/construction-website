@@ -15,7 +15,12 @@ ErrorDocument 504 /504.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  # Settings files hold the mailbox password. Refuse them, should one ever be uploaded here by mistake.
+  RewriteRule (^|/)\.env - [F]
   RewriteRule ^index\.html$ - [L]
+  # The contact form, on hosting that uses the PHP version.
+  RewriteCond %{DOCUMENT_ROOT}/api/contact.php -f
+  RewriteRule ^api/contact/?$ api/contact.php [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
